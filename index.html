@@ -1655,7 +1655,7 @@ function TTmenuN(L,id){var CT="Ch\u1EDD CHT duy\u1EC7t",K=["QS ki\u1EC3m tra","C
 function SyCard(props){var ctx=nn(),h=c0.default.createElement,w=props.w,model=ctx.model,g=syState(ctx.ov);
 var TTfb=props.st&&w?h(TTStk,{st:props.st,pk:props.pk,u:w.u,tv:props.tv}):null;if(!g.v||!w||!w.code||w.custom||w.gcode)return TTfb;var mat=w.code,o=g.map[mat],vm=g.vmos&&g.vmos.m[mat];if(!o&&!vm)return TTfb||h("div",{style:{marginTop:6,fontSize:11,color:"var(--mute)"}},"Ch\u01b0a c\u00f3 trong d\u1eef li\u1ec7u \u0111\u1ed3ng b\u1ed9 (m\u00e3 "+mat+")");
 var conf=o&&o.s==="CONFIRMED"&&o.c&&g.central&&g.central.m[o.c],cut=conf?g.central.cut:(g.vmos&&g.vmos.cut)||"";
-var wl=model.whLink?model.whLink(w.vn,w.tw):null,web=syWebFor(model,g,mat,[w.key,w.wk,wl&&wl.c]);
+var wl=model.whLink?model.whLink(w.vn,w.tw):null,web=syWebFor(model,g,mat,[w.key,w.wk,wl&&wl.c]);var TTkc=w.wk||(wl&&wl.c);if(!conf&&TTkc&&g.central&&g.central.m&&g.central.m[TTkc]){o={s:"CONFIRMED",c:TTkc,f:1};var TTmp={};TTmp[mat]=o;g=Object.assign({},g,{map:Object.assign({},g.map,TTmp)});conf=g.central.m[TTkc];cut=g.central.cut;web=syWebFor(model,g,mat,[w.key,w.wk,wl&&wl.c])}
 var transit=0,hold=0;(model.lines||[]).forEach(function(l){if(l.mc!==mat&&!(l.key&&l.key===w.key&&!l.mc))return;if(l.sta==="Quan s\u00e1t nh\u1eadn h\u00e0ng")transit+=Math.max((l.q||0)-(l.rq||0),0);if(typeof s2==="function"&&s2(l)==="pending")hold+=l.qty_hold||0});
 var r=syStock(Object.assign({},g,{central:g.central,vmos:g.vmos}),mat,{inV:web.inV,outV:web.outV},{transit:transit,thisQty:Number(w.req)||0,hold:hold});
 var d=function(s){var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s||"");return m?m[3]+"/"+m[2]:""};
