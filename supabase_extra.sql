@@ -117,3 +117,20 @@ update storage.buckets
    set allowed_mime_types = array['image/jpeg','image/png','image/webp','application/pdf'],
        file_size_limit = 2097152
  where id = 'photos';
+
+-- 9) ADMIN xoa tai khoan (xoa ho so user_profiles + tai khoan dang nhap auth.users)
+--    Khong cho tu xoa chinh minh. Lich su don hang (ten nguoi duyet) van giu nguyen.
+create or replace function public.tt_admin_delete_user(target uuid)
+returns void language plpgsql security definer set search_path = public, extensions as $$
+begin
+  if public.tt_role() is distinct from 'ADMIN' then
+    raise exception 'Chi ADMIN duoc xoa tai khoan';
+  end if;
+  if target = auth.uid() then
+    raise exception 'Khong the tu xoa tai khoan dang dang nhap';
+  end if;
+  delete from public.user_profiles where id = target;
+  delete from auth.users where id = target;
+end $$;
+revoke all on function public.tt_admin_delete_user(uuid) from public, anon;
+grant execute on function public.tt_admin_delete_user(uuid) to authenticated;
