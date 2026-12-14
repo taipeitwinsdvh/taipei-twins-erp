@@ -1367,7 +1367,7 @@ l.gcode?h("span",{style:{padding:"1px 6px",borderRadius:4,background:"var(--sunk
 sk?h("span",{style:{padding:"1px 6px",borderRadius:4,background:"var(--sunk)",color:"var(--ink)",whiteSpace:"nowrap"}},"SKU \u0111\u00e3 nh\u1eadp: ",h("b",null,tpFmt(sk.i))):null,
 h("span",{style:{padding:"1px 6px",borderRadius:4,background:"var(--sunk)",color:"var(--ink)",whiteSpace:"nowrap"}},"T\u1ed5ng nh\u1eadp DA: ",h("b",null,tpFmt(g.i))),
 wp&&TPK.indexOf(wp)>=0?chip("L\u0169y k\u1ebf "+wp,g.p[TPK.indexOf(wp)],!0):TPK.map(function(k,i){return g.p[i]?chip(k,g.p[i],!1):null}),
-h("span",{style:{padding:"1px 6px",borderRadius:4,background:st>0?"var(--greensoft)":"var(--redsoft)",color:st>0?"var(--green)":"var(--red)",whiteSpace:"nowrap"}},"T\u1ed3n kho: ",h("b",null,tpFmt(st))))}
+h("span",{style:{padding:"1px 6px",borderRadius:4,background:st>0?"var(--greensoft)":"var(--redsoft)",color:st>0?"var(--green)":"var(--red)",whiteSpace:"nowrap"}},"T\u1ed3n kho: ",h("b",null,tpFmt(st))),tpgData(ctx.ov).at?h("span",{style:{color:"var(--faint)",whiteSpace:"nowrap"}},"(theo file kho t\u1ea1p ph\u00ed "+tpDate(tpgData(ctx.ov).at)+")"):null)}
 async function tpgUnzip(buf){var u=new Uint8Array(buf),dv=new DataView(buf),n=u.length,e=-1,i;for(i=n-22;i>=Math.max(0,n-70000);i--)if(dv.getUint32(i,!0)===101010256){e=i;break}
 if(e<0)throw new Error("Kh\u00f4ng ph\u1ea3i file .xlsx");var cnt=dv.getUint16(e+10,!0),p=dv.getUint32(e+16,!0),files={},k;
 for(k=0;k<cnt;k++){if(dv.getUint32(p,!0)!==33639248)break;var nl=dv.getUint16(p+28,!0),xl=dv.getUint16(p+30,!0),cl=dv.getUint16(p+32,!0);files[new TextDecoder().decode(u.subarray(p+46,p+46+nl))]={m:dv.getUint16(p+10,!0),z:dv.getUint32(p+20,!0),o:dv.getUint32(p+42,!0)};p+=46+nl+xl+cl}
