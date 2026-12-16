@@ -2152,16 +2152,16 @@ var SKU={},G={};
 MCr.forEach(function(r,i){if(i<4||!r)return;var sku=S(r[2]);if(!sku||sku.indexOf(".")<0)return;var g=S(r[0]);if(/^#/.test(g))g="";
 var row={c:sku,g:g,v:S(r[3]),z:S(r[7]),m:S(r[6]),u:S(r[8]),cls:S(r[5]),i:N(r[9]),p:[10,11,12,13,14].map(function(j){return N(r[j])})};
 if(SKU[sku])E("2. Material Code","SKU b\u1ecb tr\u00f9ng",sku,row.v,"");SKU[sku]=row;
-if(!g){E("2. Material Code","SKU ch\u01b0a c\u00f3 M\u00e3 g\u1ed9p",sku,row.v,row.cls);return}
+if(!g){var kc=/PPE/i.test(row.cls)?"BHLD":/VTTH/i.test(row.cls)?"VTTH":/TOOL/i.test(row.cls)?"DC":null;E("2. Material Code","SKU ch\u01b0a c\u00f3 M\u00e3 g\u1ed9p"+(kc?" (\u0111\u00e3 nh\u1eadp t\u1ea1m m\u00e3 "+sku+" v\u00e0o "+kc+")":""),sku,row.v,row.cls);if(kc){row.g=sku;row.k=kc;(G[sku]=G[sku]||[]).push(row)}return}
 if(!BC[g])E("2. Material Code","M\u00e3 g\u1ed9p kh\u00f4ng c\u00f3 \u1edf 1. Bao cao",sku,row.v,g);
-if(kOf(g))(G[g]=G[g]||[]).push(row)});
+if(kOf(g)){row.k=kOf(g);(G[g]=G[g]||[]).push(row)}});
 var hist={};
 NHr.forEach(function(r,i){if(i<4||!r)return;var sku=S(r[1]),q=N(r[12]),dt=S(r[6]).slice(0,10);if(!sku||sku==="-"){if(q)E("3. Nhap nhap","D\u00f2ng nh\u1eadp thi\u1ebfu m\u00e3",sku,S(r[9]),q);return}
 var m=SKU[sku];if(!m){E("3. Nhap nhap","M\u00e3 nh\u1eadp kh\u00f4ng c\u00f3 trong Material Code",sku,S(r[9]),dt+" \u00b7 SL "+q);return}
-if(m.g&&kOf(m.g)){var pr=N(r[13]);(hist[m.g]=hist[m.g]||[]).push([dt,S(r[4]),S(r[3]),sku,q,pr>0?pr:null,null])}});
+if(m.g&&G[m.g]){var pr=N(r[13]);(hist[m.g]=hist[m.g]||[]).push([dt,S(r[4]),S(r[3]),sku,q,pr>0?pr:null,null])}});
 XUr.forEach(function(r,i){if(i<3||!r)return;var c=S(r[1]),q=N(r[9]);if(!q)return;if(!c||c==="-"||/^#/.test(c)||!BC[c])E("4. xuat xuat","M\u00e3 xu\u1ea5t l\u1ed7i / kh\u00f4ng c\u00f3 \u1edf Bao cao",c,S(r[3]),S(r[6]).slice(0,10)+" \u00b7 "+S(r[7])+" \u00b7 SL "+q)});
 var unitV=function(u){u=S(u).toLowerCase();var a=u.split(/[\/ ]/);return a[a.length-1]};
-var groups=[];Object.keys(BC).forEach(function(c){var k=kOf(c);if(!k)return;var b=BC[c],ss=G[c]||[];
+var groups=[],keys=Object.keys(BC).filter(function(c){return kOf(c)});Object.keys(G).forEach(function(c){BC[c]||keys.push(c)});keys.forEach(function(c){var ss=G[c]||[],k=kOf(c)||ss[0]&&ss[0].k;if(!k)return;var b=BC[c]||{v:ss[0]&&ss[0].v||c,t:ss[0]&&ss[0].z||"",u:ss[0]&&ss[0].u||"",i:0,o:0,p:[]};
 var us={};ss.forEach(function(x){x.u&&(us[unitV(x.u)]=1)});if(Object.keys(us).length>1)E("2. Material Code","SKU c\u00f9ng m\u00e3 g\u1ed9p kh\u00e1c \u0110VT",c,b.v,Object.keys(us).join(" / "));
 var l=(hist[c]||[]).sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:0}),prs=l.filter(function(x){return x[5]});
 groups.push({c:c,k:k,n:b.v||"",tw:b.t||"",u:b.u||"",i:b.i||0,o:b.o||0,p:(b.p||[]).map(function(a){return a?a[0]:0}),pr:prs.length?prs[prs.length-1][5]:null,h:ss.map(function(x){return x.v}).filter(Boolean).slice(0,6).join(", "),s:ss.map(function(x){return{c:x.c,v:x.v,z:x.z,m:x.m,i:x.i,p:x.p}}),l:l})});
