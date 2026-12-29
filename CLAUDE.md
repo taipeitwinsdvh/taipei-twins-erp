@@ -51,6 +51,7 @@
 - Bảng lịch sử duyệt: sau khi CHT đã duyệt, ẩn thao tác cập nhật của QS (giữ QS Leader). Không gộp dòng.
 - Đơn PMH **có giá gửi NCC**: không hiện bảng duyệt nội bộ. Đơn chưa giá: hiện bảng duyệt KL.
 - Mã PMH **đang tách** (chưa bấm Gửi, mọi dòng "Chờ QS xử lý"): không chữ ký CENTRAL, không bảng lịch sử duyệt.
+- Mã PMH **đã tách, đã Gửi, chưa giá** (PMH duyệt đơn…): bản thân mã PMH **không** gắn chữ ký/bảng duyệt; in kèm **phụ lục nguyên đơn PO-BCH đã duyệt KL** (có chữ ký, bảng duyệt đến CHT) – dùng chung cơ chế phụ lục `TTkl` của tạp phí.
 - Chia trang theo chiều cao dòng **đo thật** (TTchunk + số đo trong W1): trang nào cũng đầy vừa đủ, chỉ trang cuối được ít dòng.
 - Cột Lũy kế / Tồn kho / Tồn gói chỉ ở in duyệt KL, không ở in duyệt giá.
 - Ghi chú dòng = ghi chú GS (`nt`) + ghi chú khác.
