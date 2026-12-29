@@ -50,6 +50,8 @@
 - Thứ tự trang: đơn → bảng lịch sử duyệt (cùng trang nếu vừa) → phụ lục KL đã ký → trang ảnh cuối cùng.
 - Bảng lịch sử duyệt: sau khi CHT đã duyệt, ẩn thao tác cập nhật của QS (giữ QS Leader). Không gộp dòng.
 - Đơn PMH **có giá gửi NCC**: không hiện bảng duyệt nội bộ. Đơn chưa giá: hiện bảng duyệt KL.
+- Mã PMH **đang tách** (chưa bấm Gửi, mọi dòng "Chờ QS xử lý"): không chữ ký CENTRAL, không bảng lịch sử duyệt.
+- Chia trang theo chiều cao dòng **đo thật** (TTchunk + số đo trong W1): trang nào cũng đầy vừa đủ, chỉ trang cuối được ít dòng.
 - Cột Lũy kế / Tồn kho / Tồn gói chỉ ở in duyệt KL, không ở in duyệt giá.
 - Ghi chú dòng = ghi chú GS (`nt`) + ghi chú khác.
 - Sửa chiều cao dòng/ngưỡng sang trang (`TTrowH`, ngưỡng 880) phải in thử cả layout VMOS lẫn layout có cột lũy kế.
