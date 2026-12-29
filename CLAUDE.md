@@ -43,7 +43,6 @@
 - Mã PMH tách phải gắn `par` = đơn PO-BCH gốc. Chỉ "Hủy" mã khi PMH chưa duyệt.
 - Dòng vướng mắc chỉ nằm ở tab "Vướng mắc".
 - **Làm lại ở bước giá** (trả lại lần 2 / hủy mã / xóa tách) **không được xóa** các bước duyệt KL đã có (xem `TTcut`).
-- P02 ngũ kim: không mua KIIN, đặt TOP.
 
 ## M5. In đơn đặt hàng (訂貨單)
 - Khung chữ ký giữ **CENTRAL / HONHUI**. Không đổi form (đã revert 5 ô chữ ký).
