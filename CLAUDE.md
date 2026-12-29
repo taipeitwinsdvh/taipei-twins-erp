@@ -30,6 +30,7 @@
 - GS chọn vật tư từ danh mục VMOS đang bật (`TTnOn`: không `off`, không `hid`); mã ẩn thì GS không chọn được.
 - Dòng ngoài VMOS vẫn lên đơn (ghi rõ ngoài VMOS). Có cột "Tầng / phạm vi" (`fl`), ghi chú GS (`nt`), ảnh mẫu (`matimg`).
 - File BCH .xlsm: chỉ đọc sheet `PO_NCC` (Hạng mục VN/TQ, Đơn vị, KL "Kì này").
+- Dòng "Chưa có mã VMOS" (lập đơn mới và đơn nháp/trả lại): hiện gợi ý tên đúng + nút "🔎 Chọn lại vật tư đúng từ danh mục" (`TTswapPick`, tìm theo VN và TW); bấm chọn → dòng thành vật tư VMOS.
 
 ## M3. Duyệt khối lượng (lần 1): GS → CHP → QS kiểm tra → CHT
 - Chuỗi trạng thái: `Chờ CHP duyệt` → `QS kiểm tra` → `Chờ CHT duyệt` → `Chờ QS xử lý`.
