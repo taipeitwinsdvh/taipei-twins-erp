@@ -1,0 +1,119 @@
+# BỘ LUẬT SỬA ERP VẬT TƯ MEP – TAIPEI TWINS (theo module)
+
+> Bắt buộc đọc trước MỌI lần sửa `index.html`. Bản gốc ở Project claude.ai `claude/bo-luat-module.md`.
+> Cập nhật: 29/12/2026. Ai đổi luật phải sửa cả 2 nơi.
+
+---
+
+## 0. LUẬT CHUNG (áp dụng mọi module)
+
+1. **Mỗi lần sửa chỉ 1 module.** Ghi tên module ở đầu commit message: `[M5 In đơn] ...`. Không gộp sửa 2 module trong 1 commit.
+2. **Trước khi sửa, xác định hàm dùng chung bị đụng** (bảng mục 13). Nếu đụng hàm dùng chung → grep mọi nơi gọi, liệt kê trong commit, và chạy checklist của **tất cả** module dùng hàm đó.
+3. **Sửa hẹp, có điều kiện.** Thêm nhánh `if` cho trường hợp mới, không viết lại logic cũ. Không đổi regex/ngưỡng dùng chung để "chữa" một trường hợp.
+4. **Không bao giờ xóa cứng dữ liệu.** Xóa = soft-delete (`_del:true, sta:"Hủy", delAt`). Không thêm công cụ sửa/gộp/xóa hàng loạt tự động (bài học "Rà soát dòng trùng" làm mất dữ liệu).
+5. **Không tự đổi quy tắc nghiệp vụ.** Gặp chỗ mơ hồ (công thức lũy kế, ai thấy gì, cột in) → hỏi người dùng trước, không đoán.
+6. **Khi người dùng nói "để như cũ"** → revert đúng commit đó, không sửa chồng thêm.
+7. **Kiểm tra bắt buộc sau sửa:** tách script 4 → `node --check`; test hàm thuần (mục 14) nếu đụng; `git pull` trước, push `main` sau.
+8. Không đồng bộ/ghi token: tài liệu `cfg.storage` (GitHub token) không sync; chỉ `storage_pub`.
+9. Trả lời tiếng Việt, ngắn; cuối mỗi lần sửa nhắc: chờ 1–2 phút, bấm "Đã có bản cập nhật mới" hoặc Ctrl+F5.
+
+---
+
+## M1. Dữ liệu dòng đơn (`po`) & lịch sử (`hist`)
+- Một dòng vật tư = 1 bản ghi `po`. Đơn GS = `bch`; mã PMH = `pmh`.
+- `hist` chỉ **nối thêm** qua `Ne()`; không sửa/xóa phần tử cũ.
+- Xóa dòng/đơn: soft-delete qua `mH`. Mọi danh sách, đếm, lũy kế phải loại `_del` và `sta==="Hủy"`.
+- Badge, số đơn đếm theo **đơn** (Set `bch`), không theo dòng.
+
+## M2. GS lập đơn / Đơn nháp
+- GS **không thấy tồn kho, không thấy giá**.
+- GS chọn vật tư từ danh mục VMOS đang bật (`TTnOn`: không `off`, không `hid`); mã ẩn thì GS không chọn được.
+- Dòng ngoài VMOS vẫn lên đơn (ghi rõ ngoài VMOS). Có cột "Tầng / phạm vi" (`fl`), ghi chú GS (`nt`), ảnh mẫu (`matimg`).
+- File BCH .xlsm: chỉ đọc sheet `PO_NCC` (Hạng mục VN/TQ, Đơn vị, KL "Kì này").
+
+## M3. Duyệt khối lượng (lần 1): GS → CHP → QS kiểm tra → CHT
+- Chuỗi trạng thái: `Chờ CHP duyệt` → `QS kiểm tra` → `Chờ CHT duyệt` → `Chờ QS xử lý`.
+- CHP theo gói: P01 & P03 Lê Thành Tùng, P02 Nguyễn Thanh Văn, P07 Trần Thanh. CHP chỉ xem, sai thì "Trả lại GS".
+- CHT có thể trả thẳng GS (phải ghi lý do) hoặc giữ lại một phần/toàn bộ (→ "Vật tư giữ lại").
+- Ở bước này chỉ hiện **link GS**; link QS chỉ hiện từ bước đơn giá (lần 2).
+- **Ngày QS duyệt** = ngày QS kiểm tra xong gửi CHT duyệt KL.
+
+## M4. QS lần 2: giá, tách mã PMH, gửi NCC
+- Vật tư chính (VMOS/Giấy): QS chỉ chọn NCC, **không nhập giá**. Tạp phí (VTTH/DC/BHLĐ): QS nhập đơn giá + NCC rồi mới tách.
+- Mã PMH tách phải gắn `par` = đơn PO-BCH gốc. Chỉ "Hủy" mã khi PMH chưa duyệt.
+- Dòng vướng mắc chỉ nằm ở tab "Vướng mắc".
+- **Làm lại ở bước giá** (trả lại lần 2 / hủy mã / xóa tách) **không được xóa** các bước duyệt KL đã có (xem `TTcut`).
+- P02 ngũ kim: không mua KIIN, đặt TOP.
+
+## M5. In đơn đặt hàng (訂貨單)
+- Khung chữ ký giữ **CENTRAL / HONHUI**. Không đổi form (đã revert 5 ô chữ ký).
+- CENTRAL hiện chữ ký + tên + ngày của CHT duyệt (`TTchtSig`).
+- Thứ tự trang: đơn → bảng lịch sử duyệt (cùng trang nếu vừa) → phụ lục KL đã ký → trang ảnh cuối cùng.
+- Bảng lịch sử duyệt: sau khi CHT đã duyệt, ẩn thao tác cập nhật của QS (giữ QS Leader). Không gộp dòng.
+- Đơn PMH **có giá gửi NCC**: không hiện bảng duyệt nội bộ. Đơn chưa giá: hiện bảng duyệt KL.
+- Cột Lũy kế / Tồn kho / Tồn gói chỉ ở in duyệt KL, không ở in duyệt giá.
+- Ghi chú dòng = ghi chú GS (`nt`) + ghi chú khác.
+- Sửa chiều cao dòng/ngưỡng sang trang (`TTrowH`, ngưỡng 880) phải in thử cả layout VMOS lẫn layout có cột lũy kế.
+
+## M6. Lũy kế & tồn kho
+- Chỉ tính cho đơn có ngày đặt **≥ 25/12/2026** (`TT_LKCUT`).
+- **Gốc** = **Tổng nhập** file kho (cột F; theo gói: P01=K, P02=Q, P03=U+Y, P07=AC), chốt 1 lần ở đơn đầu tiên của mã (`lkb`, `v:2`).
+- Lũy kế = gốc + KL các đơn hợp lệ trước + KL kỳ này. Đơn hợp lệ: không Hủy/Nháp/Cấp từ kho, không `_del`.
+- Vật tư chính tính theo mã kho (`skey`); tạp phí theo **mã chung**.
+- Tồn kho (cột riêng) = tồn file kho; nạp lại file kho là nguồn cao nhất.
+- "Tổng đã đặt" ở màn QS là con số khác (mọi đơn, kể cả trước 25/12) – không trộn với lũy kế.
+
+## M7. Theo dõi đơn toàn dự án
+- Dạng thẻ chỉ cho QS / QS Leader / ADMIN. GS, Kho, CHP, CHT chỉ xem bảng chi tiết vật tư.
+- Bảng chi tiết gom theo PO-BCH cho mọi vai trò; trạng thái mở/thu gọn nhớ ở `localStorage "tt-xl-open"`.
+- Mở 1 đơn hiện dòng link: link GS + link KL đã duyệt (QS gắn sau khi CHT duyệt).
+- Thẻ đếm: CHP / QS / CHT đang xử lý; "Chờ duyệt ≥3 ngày" = đã duyệt KL, chờ PMH; thẻ Chờ duyệt đứng trước thẻ Trễ.
+- Không có nút xóa ở đây (trừ Admin).
+
+## M8. Kho: nạp file, link kho, ma trận VMOS
+- Nạp file kho ở thẻ "2. Kho CENTRAL" = tồn kho/nhập xuất; Data Tạp phí = danh mục tạp phí. Không ghi chéo.
+- Link kho: "Đã chỉnh tay" chỉ khi Admin gán tay (`khomap`); gắn tự động = "Link theo ánh xạ VMOS / mã kho".
+- Ma trận VMOS: chỉ hiện mã có kho **hoặc** VMOS; ẩn mã không có cả hai. Loại tạp phí (DC/VTTH/VTHH/BHLD/PPE/GG + mã tạp phí). GG. đưa vào tab Tạp phí DC.
+- Mã kho gắn theo tên VMOS = đã có (trạng thái NAME), không tính "chưa có VMOS".
+
+## M9. Xuất kho & Phiếu đề nghị xuất kho
+- Quy trình: Kho lập → GS xác nhận (trừ tồn) → Kho cấp phát (ảnh bắt buộc) → CHP → CHT.
+- Tên vật tư phiếu web lấy tên VMOS (theo ánh xạ).
+- Phiếu in: 1 trang A4, Times New Roman 9pt, 20 dòng, viền ngoài đậm/trong mảnh, chữ giữa ô; 5 ô ký cuối trang: Đốc công, Thủ kho, GSPT, CHP, Chỉ huy trưởng.
+- Lưới ảnh 8 ô bằng nhau, không ảnh vẫn giữ khung; PDF ký đính kèm được gộp.
+- Admin được xóa phiếu và từng ảnh.
+
+## M10. Danh mục VMOS / Tạp phí / Ảnh mẫu / Đồng bộ
+- Thẻ 1 (Danh sach.xlsx) cập nhật cả ánh xạ và danh mục GS chọn; mã không có trong file → "🚫 Đang ẩn".
+- Ảnh mẫu (`matimg`) theo mã; up hàng loạt theo tên file hoặc qua Excel.
+- "Thanh toán – đơn giá tạp phí": chỉ QS / QS Leader.
+
+## M11. Phân quyền (tóm tắt)
+- GS: không tồn, không giá. CHP/CHT: không sửa giá. Lưu OneDrive: chỉ Admin + QS. Xóa: chỉ Admin.
+
+## M12. Lưu trữ & bảo mật
+- Supabase là kho chính; Firebase không dùng (`fb_on:false`). File/ảnh lưu kèm OneDrive.
+
+---
+
+## 13. HÀM DÙNG CHUNG – đụng vào phải test các module ghi bên cạnh
+
+| Hàm | Dùng ở | Test module |
+|---|---|---|
+| `Ne` (ghi hist) | mọi thao tác duyệt | M1, M3, M4, M5 |
+| `TTcut` (cắt hist khi làm lại) | in đơn, chữ ký, ngày duyệt | M3, M4, M5, M7 |
+| `TThst`, `tY0`, `TTchtSig`, `TTsgId` | bảng duyệt & chữ ký in | M5 |
+| `b2` (dựng dữ liệu in) | in đơn, phụ lục KL | M5, M6 |
+| `TTlkKey/TTlkOk/TTlkStock/TTlkBase/TTlkCum/TTlkbSync` | lũy kế | M5, M6 |
+| `stockOf`, `whLink`, `TTsyMap` | tồn, link kho | M6, M8, M9 |
+| `mH` (xóa) | mọi nút xóa | M1, M7 |
+| `TTnOn`, catpack, `TTdsCat` | danh mục GS chọn | M2, M10 |
+| `TTxkData/TTxkHtml/TTxkPrint` | phiếu xuất | M9 |
+| `TTrowH`, `TTchunk` (chia trang) | in đơn | M5 |
+
+## 14. CHECKLIST KIỂM TRA SAU SỬA
+- **M5 In đơn:** in 1 đơn GS chưa duyệt; 1 đơn CHT đã duyệt KL; 1 đơn PMH chưa giá; 1 đơn PMH có giá; 1 đơn bị trả lại lần 2 → đủ chữ ký CENTRAL, bảng duyệt đúng, không trang trắng.
+- **M6 Lũy kế:** mã có đơn trước 25/12 + đơn sau 25/12; mã tạp phí mã chung; lũy kế = Tổng nhập + KL.
+- **M7 Theo dõi:** đăng nhập GS và QS xem dạng hiển thị đúng; số thẻ khớp số đơn.
+- **M3/M4:** đi trọn 1 đơn GS → CHP → QS → CHT → QS tách → gửi NCC.
+- Hàm thuần (`TTcut`, `TTlkCum`) có thể chạy test node bằng cách tách hàm từ script 4.
