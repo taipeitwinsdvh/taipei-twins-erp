@@ -72,6 +72,7 @@
 - Mở 1 đơn hiện dòng link: link GS + link KL đã duyệt (QS gắn sau khi CHT duyệt).
 - Thẻ đếm: CHP / QS / CHT đang xử lý; "Chờ duyệt ≥3 ngày" = đã duyệt KL, chờ PMH; thẻ Chờ duyệt đứng trước thẻ Trễ.
 - Không có nút xóa ở đây (trừ Admin).
+- Admin sửa tên (`Kp0`): gõ VN/TW → danh sách gợi ý từ danh mục (VMOS; tạp phí theo gói); bấm chọn = ghi vn+tw 1 lần, giữ `vn0/tw0`, không đổi link kho.
 
 ## M8. Kho: nạp file, link kho, ma trận VMOS
 - Nạp file kho ở thẻ "2. Kho CENTRAL" = tồn kho/nhập xuất; Data Tạp phí = danh mục tạp phí. Không ghi chéo.
