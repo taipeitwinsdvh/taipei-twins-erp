@@ -44,6 +44,7 @@
 - Mã PMH tách phải gắn `par` = đơn PO-BCH gốc. Chỉ "Hủy" mã khi PMH chưa duyệt.
 - Dòng vướng mắc chỉ nằm ở tab "Vướng mắc".
 - **Làm lại ở bước giá** (trả lại lần 2 / hủy mã / xóa tách) **không được xóa** các bước duyệt KL đã có (xem `TTcut`).
+- **Tạp phí – tên theo NCC (SKU):** QS chọn NCC → tự gắn SKU của NCC đó trong nhóm SKU (`cfg.tpg`, theo mã gộp/mã chung) vào dòng: `sku/skun/skuz`, `skuA:1` (`TTskuPatch` bọc `d0`). Nhiều SKU → QS chọn; không có SKU → vẫn tách mã bình thường với tên chung. **Không** đổi `vn/tw/key/mc/mcom` (theo dõi, lũy kế giữ nguyên). SKU GS đã chọn (DC, không `skuA`) không bị ghi đè. Chỉ tạp phí.
 
 ## M5. In đơn đặt hàng (訂貨單)
 - Khung chữ ký giữ **CENTRAL / HONHUI**. Không đổi form (đã revert 5 ô chữ ký).
