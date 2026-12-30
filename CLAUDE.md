@@ -57,6 +57,7 @@
 - Chia trang theo chiều cao dòng **đo thật** (TTchunk + số đo trong W1): trang nào cũng đầy vừa đủ, chỉ trang cuối được ít dòng.
 - Cột Lũy kế / Tồn kho / Tồn gói chỉ ở in duyệt KL, không ở in duyệt giá.
 - Ghi chú dòng = ghi chú GS (`nt`) + ghi chú khác.
+- **In mã PMH tạp phí:** tên VN/TW lấy **tên SKU theo NCC** (`TTskuOf`), cột Ghi chú thêm "Tên chung: …". Không có SKU → in tên chung như cũ. Phụ lục KL đã ký vẫn in tên chung.
 - Sửa chiều cao dòng/ngưỡng sang trang (`TTrowH`, ngưỡng 880) phải in thử cả layout VMOS lẫn layout có cột lũy kế.
 
 ## M6. Lũy kế & tồn kho
