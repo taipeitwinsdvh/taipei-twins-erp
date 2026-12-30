@@ -92,6 +92,7 @@
 - Thẻ 1 (Danh sach.xlsx) cập nhật cả ánh xạ và danh mục GS chọn; mã không có trong file → "🚫 Đang ẩn".
 - Ảnh mẫu (`matimg`) theo mã; up hàng loạt theo tên file hoặc qua Excel.
 - "Thanh toán – đơn giá tạp phí": chỉ QS / QS Leader.
+- Sửa mặt hàng tạp phí (mặt hàng chưa có nhóm SKU từ file kho): có ô **Mã nhập (SKU)** (`sku`), NCC mặc định chọn từ danh sách NCC, **Tên nhà cung cấp** (`supn`, tự điền theo Data-NCC). Không đụng nhóm SKU `cfg.tpg`.
 
 ## M11. Phân quyền (tóm tắt)
 - GS: không tồn, không giá. CHP/CHT: không sửa giá. Lưu OneDrive: chỉ Admin + QS. Xóa: chỉ Admin.
