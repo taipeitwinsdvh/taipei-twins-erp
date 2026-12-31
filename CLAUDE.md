@@ -95,6 +95,7 @@
 - Thẻ 1 (Danh sach.xlsx) cập nhật cả ánh xạ và danh mục GS chọn; mã không có trong file → "🚫 Đang ẩn".
 - Ảnh mẫu (`matimg`) theo mã; up hàng loạt theo tên file hoặc qua Excel.
 - "Thanh toán – đơn giá tạp phí": chỉ QS / QS Leader.
+- Bảng Data tạp phí: **phía trước** (Mã chung, Mã gộp, Tên gộp, ĐVT) là chung của mặt hàng; **phía sau** (SKU, tên chi tiết, NCC) độc lập từng dòng. Nhiều mặt hàng trùng mã gộp → mỗi SKU chỉ hiện dưới 1 mặt hàng (theo `o` = id mặt hàng khi sửa, hoặc khớp tên), không nhân bản.
 - Quản lý Data Tạp phí có ô **lọc NCC** (theo NCC của từng dòng SKU, hoặc NCC mặc định nếu chưa có SKU).
 - Sửa mặt hàng tạp phí (mặt hàng chưa có nhóm SKU từ file kho): có ô **Mã nhập (SKU)** (`sku`), NCC mặc định chọn từ danh sách NCC, **Tên nhà cung cấp** (`supn`, tự điền theo Data-NCC). Không đụng nhóm SKU `cfg.tpg`.
 
