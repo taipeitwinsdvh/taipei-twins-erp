@@ -45,6 +45,7 @@
 - Dòng vướng mắc chỉ nằm ở tab "Vướng mắc".
 - **Làm lại ở bước giá** (trả lại lần 2 / hủy mã / xóa tách) **không được xóa** các bước duyệt KL đã có (xem `TTcut`).
 - **Tạp phí – tên theo NCC (SKU):** QS chọn NCC → tự gắn SKU của NCC đó trong nhóm SKU (`cfg.tpg`, theo mã gộp/mã chung) vào dòng: `sku/skun/skuz`, `skuA:1` (`TTskuPatch` bọc `d0`). Nhiều SKU → QS chọn; không có SKU → vẫn tách mã bình thường với tên chung. **Không** đổi `vn/tw/key/mc/mcom` (theo dõi, lũy kế giữ nguyên). SKU GS đã chọn (DC, không `skuA`) không bị ghi đè. Chỉ tạp phí.
+- Tìm nhóm SKU cho dòng (`TTskuFor`): theo `mc/gcode/code/mc0`, mã chung, **và theo tên** (tên dòng trùng Tên gộp mặt hàng/nhóm) – để dòng đơn cũ mang mã khác vẫn ra SKU.
 
 ## M5. In đơn đặt hàng (訂貨單)
 - Khung chữ ký giữ **CENTRAL / HONHUI**. Không đổi form (đã revert 5 ô chữ ký).
@@ -122,6 +123,7 @@
 | `TTnOn`, catpack, `TTdsCat` | danh mục GS chọn | M2, M10 |
 | `TTxkData/TTxkHtml/TTxkPrint` | phiếu xuất | M9 |
 | `TTrowH`, `TTchunk` (chia trang) | in đơn | M5 |
+| `TTskuFor/TTskuOf/TTskuPatch` (SKU theo NCC) | QS làm giá, in PMH, nhập kho | M4, M5, M8 |
 
 ## 14. CHECKLIST KIỂM TRA SAU SỬA
 - **M5 In đơn:** in 1 đơn GS chưa duyệt; 1 đơn CHT đã duyệt KL; 1 đơn PMH chưa giá; 1 đơn PMH có giá; 1 đơn bị trả lại lần 2 → đủ chữ ký CENTRAL, bảng duyệt đúng, không trang trắng.
