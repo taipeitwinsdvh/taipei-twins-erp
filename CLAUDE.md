@@ -102,6 +102,7 @@
 - Ảnh mẫu (`matimg`) theo mã; up hàng loạt theo tên file hoặc qua Excel.
 - "Thanh toán – đơn giá tạp phí": chỉ QS / QS Leader.
 - **Đồng bộ tên vật tư** (menu Admin, `TTnameSync`): mỗi mã kho hiện tên file kho, tên gộp tạp phí, tên VMOS gắn mã kho; sửa TÊN CHUẨN (nháp) – nút ← Kho / ← Tạp phí / ← VMOS, điền tên trống, xuất/nạp Excel; **Phát hành** = chép nháp → `cfg.khoname` (chính thức). Chỉ đổi cấu hình tên, không sửa đơn/phiếu cũ. Mỗi mã hiện KL **Nhập / Xuất (+ xuất web sau ngày chốt) / Tồn** theo mã kho; lọc "Đang còn tồn", "Có xuất kho". Tên chính thức hiện chỉ áp cho **Xuất kho**.
+- Menu **Đồng bộ tên vật tư** có ở **Admin và Kho** (Kho sửa nháp, nạp Excel, Phát hành được).
 - Nhận mã kho là **tạp phí theo mã SKU** chỉ khi: mã kho **không** gắn VMOS **và** tên file kho khớp ≥ 50% từ với tên SKU/tên gộp (`TTskuNmOk`). Tránh trùng mã kiểu CC.01 (vật tư chính) với SKU CC.01 của DC.
 - Đồng bộ tên: cột "Tên mã chung tạp phí" + gợi ý tên chuẩn tạp phí theo **mã chung** (`TTmcRoot`).
 - Đồng bộ tên có lọc **"⚠ Trùng mã với tạp phí"**: mã kho trùng mã SKU (không ghép) hoặc trùng mã tạp phí mà đã gắn VMOS; cột Tên gộp hiện cảnh báo đỏ, Excel có cột "Trùng mã tạp phí". Chỉ hiển thị, không tự sửa.
