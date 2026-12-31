@@ -108,6 +108,7 @@
 
 ## M11. Phân quyền (tóm tắt)
 - GS: không tồn, không giá. CHP/CHT: không sửa giá. Lưu OneDrive: chỉ Admin + QS. Xóa: chỉ Admin.
+- **Admin xem tất cả**: ở các màn của GS (Đơn nháp & chờ kiểm tra, Theo dõi tiến độ – `TTmineGS` chỉ lọc khi tài khoản là GS) và **Xác nhận phiếu xuất kho** (mặc định "tất cả", không lọc theo tên).
 
 ## M12. Lưu trữ & bảo mật
 - **Quản trị hệ thống** gồm các tab: Tài khoản & Phân quyền · Cấu hình lưu trữ · Đồng bộ OneDrive & Nhật ký · Thùng rác · **Sao lưu & khôi phục** · **Phân quyền hệ thống** (2 mục cuối đã bỏ khỏi menu trái).
