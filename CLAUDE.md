@@ -91,7 +91,7 @@
 ## M9. Xuất kho & Phiếu đề nghị xuất kho
 - Quy trình: Kho lập → GS xác nhận (trừ tồn) → Kho cấp phát (ảnh bắt buộc) → CHP → CHT.
 - **Tên chuẩn khi xuất kho (từ 31/12/2026, chỉ dữ liệu mới):** ưu tiên **tên chuẩn chính thức** `cfg.khoname.m[mã kho]` (đặt ở menu Admin **"Đồng bộ tên vật tư"**, bản nháp `cfg.khoname_draft`, bấm **Phát hành** mới thành chính thức); chưa có → tạp phí = **Tên gộp Data tạp phí**, vật tư chính = tên file kho. Tên VMOS chỉ hiện tham khảo. Phiếu mới lưu `nmS:1` → in/nhật ký giữ tên chuẩn, không đè tên VMOS. **Phiếu cũ (không `nmS`) giữ nguyên như trước.** Hàm: `TKs`/`TKsave` trong `Ad0`.
-- Ô **Giám sát phụ trách** (`TTgsNames`): chỉ tên tài khoản vai trò **GS** (đọc `user_profiles` role GS); không đọc được thì lấy người lập đơn (`by`) đã từng ký vai GS, loại tên chỉ xuất hiện ở vai QS/CHP/CHT…, gộp tên trùng khác hoa/thường.
+- Ô **Giám sát phụ trách** (`TTgsNames`): chỉ tên tài khoản vai trò **GS** (đọc `user_profiles` role GS). Admin đọc được → lưu danh sách vào `cfg.gslist` (`TTgsSave`, khi mở Xuất kho hoặc Tài khoản & Phân quyền) để tài khoản Kho dùng chung; không có thì lấy người lập đơn (`by`) đã từng ký vai GS, loại tên chỉ xuất hiện ở vai QS/CHP/CHT…, gộp tên trùng khác hoa/thường.
 - Danh sách vật tư xuất: hiện mã có **tồn tổng > 0 hoặc tồn ở bất kỳ gói > 0**. SL xuất tối đa = max(tồn tổng khả dụng, tồn gói đã chọn).
 - Phiếu in: 1 trang A4, Times New Roman 9pt, 20 dòng, viền ngoài đậm/trong mảnh, chữ giữa ô; 5 ô ký cuối trang: Đốc công, Thủ kho, GSPT, CHP, Chỉ huy trưởng.
 - Lưới ảnh 8 ô bằng nhau, không ảnh vẫn giữ khung; PDF ký đính kèm được gộp.
