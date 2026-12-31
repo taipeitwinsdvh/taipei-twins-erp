@@ -75,6 +75,7 @@
 - Thẻ đếm: CHP / QS / CHT đang xử lý; "Chờ duyệt ≥3 ngày" = đã duyệt KL, chờ PMH; thẻ Chờ duyệt đứng trước thẻ Trễ.
 - Không có nút xóa ở đây (trừ Admin).
 - Admin sửa tên (`Kp0`): gõ VN/TW → danh sách gợi ý từ danh mục (VMOS; tạp phí theo gói); bấm chọn = ghi vn+tw 1 lần, giữ `vn0/tw0`, không đổi link kho.
+- Gợi ý tên tạp phí bỏ mặt hàng đã ẩn, lấy tên mới nhất theo Data tạp phí.
 - Dòng **tạp phí** trên đơn: Admin **chỉ chọn** tên trong danh mục; gõ tay không lưu; sửa tên trên đơn **không được** sửa/thêm danh mục tạp phí (`tpcat`).
 
 ## M8. Kho: nạp file, link kho, ma trận VMOS
@@ -95,7 +96,7 @@
 - Thẻ 1 (Danh sach.xlsx) cập nhật cả ánh xạ và danh mục GS chọn; mã không có trong file → "🚫 Đang ẩn".
 - Ảnh mẫu (`matimg`) theo mã; up hàng loạt theo tên file hoặc qua Excel.
 - "Thanh toán – đơn giá tạp phí": chỉ QS / QS Leader.
-- Bảng Data tạp phí: **phía trước** (Mã chung, Mã gộp, Tên gộp, ĐVT) là chung của mặt hàng; **phía sau** (SKU, tên chi tiết, NCC) độc lập từng dòng. Nhiều mặt hàng trùng mã gộp → mỗi SKU chỉ hiện dưới 1 mặt hàng (theo `o` = id mặt hàng khi sửa, hoặc khớp tên), không nhân bản.
+- Bảng Data tạp phí: **phía trước** (Mã chung, Mã gộp, Tên gộp, ĐVT) là chung – sửa ở 1 dòng thì **ghi cho mọi mặt hàng cùng mã gộp** (trừ cờ Ẩn); **phía sau** (SKU, tên chi tiết, NCC) độc lập từng dòng. Nhiều mặt hàng trùng mã gộp → mỗi SKU chỉ hiện dưới 1 mặt hàng (theo `o` = id mặt hàng khi sửa, hoặc khớp tên), không nhân bản.
 - Quản lý Data Tạp phí có ô **lọc NCC** (theo NCC của từng dòng SKU, hoặc NCC mặc định nếu chưa có SKU).
 - Nút **Sửa** trên bảng Data tạp phí luôn mở **một loại hộp "Sửa data"** (phần chung mã gộp + "Chỉ dòng này"). Dòng chưa có SKU: lưu = thêm dòng SKU vào nhóm `cfg.tpg` của mã gộp (tạo nhóm nếu chưa có), gắn `o` = mặt hàng. NCC chọn từ danh sách Data-NCC.
 
