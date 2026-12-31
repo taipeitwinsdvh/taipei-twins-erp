@@ -89,7 +89,7 @@
 
 ## M9. Xuất kho & Phiếu đề nghị xuất kho
 - Quy trình: Kho lập → GS xác nhận (trừ tồn) → Kho cấp phát (ảnh bắt buộc) → CHP → CHT.
-- Tên vật tư phiếu web lấy tên VMOS (theo ánh xạ).
+- **Tên chuẩn khi xuất kho (từ 31/12/2026, chỉ dữ liệu mới):** tạp phí = **Tên gộp Data tạp phí** (mã gộp hoặc SKU→mã gộp); vật tư chính = **tên chung kho** (`cfg.khoname.m[mã kho]` do Admin sửa bằng ✎ ở danh sách Xuất kho; trống = tên file kho). Tên VMOS chỉ hiện tham khảo. Phiếu mới lưu `nmS:1` → in/nhật ký giữ tên chuẩn, không đè tên VMOS. **Phiếu cũ (không `nmS`) giữ nguyên như trước.** Hàm: `TKs`/`TKsave` trong `Ad0`.
 - Danh sách vật tư xuất: hiện mã có **tồn tổng > 0 hoặc tồn ở bất kỳ gói > 0**. SL xuất tối đa = max(tồn tổng khả dụng, tồn gói đã chọn).
 - Phiếu in: 1 trang A4, Times New Roman 9pt, 20 dòng, viền ngoài đậm/trong mảnh, chữ giữa ô; 5 ô ký cuối trang: Đốc công, Thủ kho, GSPT, CHP, Chỉ huy trưởng.
 - Lưới ảnh 8 ô bằng nhau, không ảnh vẫn giữ khung; PDF ký đính kèm được gộp.
