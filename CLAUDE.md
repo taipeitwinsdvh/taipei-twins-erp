@@ -97,7 +97,7 @@
 - "Thanh toán – đơn giá tạp phí": chỉ QS / QS Leader.
 - Bảng Data tạp phí: **phía trước** (Mã chung, Mã gộp, Tên gộp, ĐVT) là chung của mặt hàng; **phía sau** (SKU, tên chi tiết, NCC) độc lập từng dòng. Nhiều mặt hàng trùng mã gộp → mỗi SKU chỉ hiện dưới 1 mặt hàng (theo `o` = id mặt hàng khi sửa, hoặc khớp tên), không nhân bản.
 - Quản lý Data Tạp phí có ô **lọc NCC** (theo NCC của từng dòng SKU, hoặc NCC mặc định nếu chưa có SKU).
-- Sửa mặt hàng tạp phí (mặt hàng chưa có nhóm SKU từ file kho): có ô **Mã nhập (SKU)** (`sku`), NCC mặc định chọn từ danh sách NCC, **Tên nhà cung cấp** (`supn`, tự điền theo Data-NCC). Không đụng nhóm SKU `cfg.tpg`.
+- Nút **Sửa** trên bảng Data tạp phí luôn mở **một loại hộp "Sửa data"** (phần chung mã gộp + "Chỉ dòng này"). Dòng chưa có SKU: lưu = thêm dòng SKU vào nhóm `cfg.tpg` của mã gộp (tạo nhóm nếu chưa có), gắn `o` = mặt hàng. NCC chọn từ danh sách Data-NCC.
 
 ## M11. Phân quyền (tóm tắt)
 - GS: không tồn, không giá. CHP/CHT: không sửa giá. Lưu OneDrive: chỉ Admin + QS. Xóa: chỉ Admin.
