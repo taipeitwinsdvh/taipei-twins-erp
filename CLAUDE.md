@@ -90,6 +90,7 @@
 ## M9. Xuất kho & Phiếu đề nghị xuất kho
 - Quy trình: Kho lập → GS xác nhận (trừ tồn) → Kho cấp phát (ảnh bắt buộc) → CHP → CHT.
 - Tên vật tư phiếu web lấy tên VMOS (theo ánh xạ).
+- Danh sách vật tư xuất: hiện mã có **tồn tổng > 0 hoặc tồn ở bất kỳ gói > 0**. SL xuất tối đa = max(tồn tổng khả dụng, tồn gói đã chọn).
 - Phiếu in: 1 trang A4, Times New Roman 9pt, 20 dòng, viền ngoài đậm/trong mảnh, chữ giữa ô; 5 ô ký cuối trang: Đốc công, Thủ kho, GSPT, CHP, Chỉ huy trưởng.
 - Lưới ảnh 8 ô bằng nhau, không ảnh vẫn giữ khung; PDF ký đính kèm được gộp.
 - Admin được xóa phiếu và từng ảnh.
