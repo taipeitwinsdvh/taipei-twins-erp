@@ -107,6 +107,7 @@
 - GS: không tồn, không giá. CHP/CHT: không sửa giá. Lưu OneDrive: chỉ Admin + QS. Xóa: chỉ Admin.
 
 ## M12. Lưu trữ & bảo mật
+- **Quản trị hệ thống** gồm các tab: Tài khoản & Phân quyền · Cấu hình lưu trữ · Đồng bộ OneDrive & Nhật ký · Thùng rác · **Sao lưu & khôi phục** · **Phân quyền hệ thống** (2 mục cuối đã bỏ khỏi menu trái).
 - Supabase là kho chính; Firebase không dùng (`fb_on:false`). File/ảnh lưu kèm OneDrive.
 
 ---
