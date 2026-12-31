@@ -89,7 +89,7 @@
 
 ## M9. Xuất kho & Phiếu đề nghị xuất kho
 - Quy trình: Kho lập → GS xác nhận (trừ tồn) → Kho cấp phát (ảnh bắt buộc) → CHP → CHT.
-- **Tên chuẩn khi xuất kho (từ 31/12/2026, chỉ dữ liệu mới):** tạp phí = **Tên gộp Data tạp phí** (mã gộp hoặc SKU→mã gộp); vật tư chính = **tên chung kho** (`cfg.khoname.m[mã kho]` do Admin sửa bằng ✎ ở danh sách Xuất kho; trống = tên file kho). Tên VMOS chỉ hiện tham khảo. Phiếu mới lưu `nmS:1` → in/nhật ký giữ tên chuẩn, không đè tên VMOS. **Phiếu cũ (không `nmS`) giữ nguyên như trước.** Hàm: `TKs`/`TKsave` trong `Ad0`.
+- **Tên chuẩn khi xuất kho (từ 31/12/2026, chỉ dữ liệu mới):** ưu tiên **tên chuẩn chính thức** `cfg.khoname.m[mã kho]` (đặt ở menu Admin **"Đồng bộ tên vật tư"**, bản nháp `cfg.khoname_draft`, bấm **Phát hành** mới thành chính thức); chưa có → tạp phí = **Tên gộp Data tạp phí**, vật tư chính = tên file kho. Tên VMOS chỉ hiện tham khảo. Phiếu mới lưu `nmS:1` → in/nhật ký giữ tên chuẩn, không đè tên VMOS. **Phiếu cũ (không `nmS`) giữ nguyên như trước.** Hàm: `TKs`/`TKsave` trong `Ad0`.
 - Danh sách vật tư xuất: hiện mã có **tồn tổng > 0 hoặc tồn ở bất kỳ gói > 0**. SL xuất tối đa = max(tồn tổng khả dụng, tồn gói đã chọn).
 - Phiếu in: 1 trang A4, Times New Roman 9pt, 20 dòng, viền ngoài đậm/trong mảnh, chữ giữa ô; 5 ô ký cuối trang: Đốc công, Thủ kho, GSPT, CHP, Chỉ huy trưởng.
 - Lưới ảnh 8 ô bằng nhau, không ảnh vẫn giữ khung; PDF ký đính kèm được gộp.
@@ -99,6 +99,7 @@
 - Thẻ 1 (Danh sach.xlsx) cập nhật cả ánh xạ và danh mục GS chọn; mã không có trong file → "🚫 Đang ẩn".
 - Ảnh mẫu (`matimg`) theo mã; up hàng loạt theo tên file hoặc qua Excel.
 - "Thanh toán – đơn giá tạp phí": chỉ QS / QS Leader.
+- **Đồng bộ tên vật tư** (menu Admin, `TTnameSync`): mỗi mã kho hiện tên file kho, tên gộp tạp phí, tên VMOS gắn mã kho; sửa TÊN CHUẨN (nháp) – nút ← Kho / ← Tạp phí / ← VMOS, điền tên trống, xuất/nạp Excel; **Phát hành** = chép nháp → `cfg.khoname` (chính thức). Chỉ đổi cấu hình tên, không sửa đơn/phiếu cũ.
 - Bảng Data tạp phí: **phía trước** (Mã chung, Mã gộp, Tên gộp, ĐVT) là chung – sửa ở 1 dòng thì **ghi cho mọi mặt hàng cùng mã gộp** (trừ cờ Ẩn); **phía sau** (SKU, tên chi tiết, NCC) độc lập từng dòng. Nhiều mặt hàng trùng mã gộp → mỗi SKU chỉ hiện dưới 1 mặt hàng (theo `o` = id mặt hàng khi sửa, hoặc khớp tên), không nhân bản.
 - Quản lý Data Tạp phí có ô **lọc NCC** (theo NCC của từng dòng SKU, hoặc NCC mặc định nếu chưa có SKU).
 - Nút **Sửa** trên bảng Data tạp phí luôn mở **một loại hộp "Sửa data"** (phần chung mã gộp + "Chỉ dòng này"). Dòng chưa có SKU: lưu = thêm dòng SKU vào nhóm `cfg.tpg` của mã gộp (tạo nhóm nếu chưa có), gắn `o` = mặt hàng. NCC chọn từ danh sách Data-NCC.
