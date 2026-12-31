@@ -99,7 +99,7 @@
 - Thẻ 1 (Danh sach.xlsx) cập nhật cả ánh xạ và danh mục GS chọn; mã không có trong file → "🚫 Đang ẩn".
 - Ảnh mẫu (`matimg`) theo mã; up hàng loạt theo tên file hoặc qua Excel.
 - "Thanh toán – đơn giá tạp phí": chỉ QS / QS Leader.
-- **Đồng bộ tên vật tư** (menu Admin, `TTnameSync`): mỗi mã kho hiện tên file kho, tên gộp tạp phí, tên VMOS gắn mã kho; sửa TÊN CHUẨN (nháp) – nút ← Kho / ← Tạp phí / ← VMOS, điền tên trống, xuất/nạp Excel; **Phát hành** = chép nháp → `cfg.khoname` (chính thức). Chỉ đổi cấu hình tên, không sửa đơn/phiếu cũ.
+- **Đồng bộ tên vật tư** (menu Admin, `TTnameSync`): mỗi mã kho hiện tên file kho, tên gộp tạp phí, tên VMOS gắn mã kho; sửa TÊN CHUẨN (nháp) – nút ← Kho / ← Tạp phí / ← VMOS, điền tên trống, xuất/nạp Excel; **Phát hành** = chép nháp → `cfg.khoname` (chính thức). Chỉ đổi cấu hình tên, không sửa đơn/phiếu cũ. Mỗi mã hiện KL **Nhập / Xuất (+ xuất web sau ngày chốt) / Tồn** theo mã kho; lọc "Đang còn tồn", "Có xuất kho". Tên chính thức hiện chỉ áp cho **Xuất kho**.
 - Bảng Data tạp phí: **phía trước** (Mã chung, Mã gộp, Tên gộp, ĐVT) là chung – sửa ở 1 dòng thì **ghi cho mọi mặt hàng cùng mã gộp** (trừ cờ Ẩn); **phía sau** (SKU, tên chi tiết, NCC) độc lập từng dòng. Nhiều mặt hàng trùng mã gộp → mỗi SKU chỉ hiện dưới 1 mặt hàng (theo `o` = id mặt hàng khi sửa, hoặc khớp tên), không nhân bản.
 - Quản lý Data Tạp phí có ô **lọc NCC** (theo NCC của từng dòng SKU, hoặc NCC mặc định nếu chưa có SKU).
 - Nút **Sửa** trên bảng Data tạp phí luôn mở **một loại hộp "Sửa data"** (phần chung mã gộp + "Chỉ dòng này"). Dòng chưa có SKU: lưu = thêm dòng SKU vào nhóm `cfg.tpg` của mã gộp (tạo nhóm nếu chưa có), gắn `o` = mặt hàng. NCC chọn từ danh sách Data-NCC.
