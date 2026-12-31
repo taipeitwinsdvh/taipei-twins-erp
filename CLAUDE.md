@@ -99,6 +99,7 @@
 
 ## M10. Danh mục VMOS / Tạp phí / Ảnh mẫu / Đồng bộ
 - Thẻ 1 (Danh sach.xlsx) cập nhật cả ánh xạ và danh mục GS chọn; mã không có trong file → "🚫 Đang ẩn".
+- Thẻ 1: cột **Mã kho (Báo cáo)** trong Danh sach.xlsx là **chuẩn** – mã MAT có trong file thì ánh xạ theo đúng file (ô trống = bỏ gắn mã kho), kể cả mã từng sửa tay; ánh xạ cũ lưu `cfg.sync_map_prev` trước khi ghi.
 - Ảnh mẫu (`matimg`) theo mã; up hàng loạt theo tên file hoặc qua Excel.
 - "Thanh toán – đơn giá tạp phí": chỉ QS / QS Leader.
 - **Đồng bộ tên vật tư** (menu Admin, `TTnameSync`): mỗi mã kho hiện tên file kho, tên gộp tạp phí, tên VMOS gắn mã kho; sửa TÊN CHUẨN (nháp) – nút ← Kho / ← Tạp phí / ← VMOS, điền tên trống, xuất/nạp Excel; **Phát hành** = chép nháp → `cfg.khoname` (chính thức). Chỉ đổi cấu hình tên, không sửa đơn/phiếu cũ. Mỗi mã hiện KL **Nhập / Xuất (+ xuất web sau ngày chốt) / Tồn** theo mã kho; lọc "Đang còn tồn", "Có xuất kho". Tên chính thức hiện chỉ áp cho **Xuất kho**.
