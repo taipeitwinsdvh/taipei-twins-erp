@@ -84,6 +84,7 @@
 - Link kho: "Đã chỉnh tay" chỉ khi Admin gán tay (`khomap`); gắn tự động = "Link theo ánh xạ VMOS / mã kho".
 - Ma trận VMOS: chỉ hiện mã có kho **hoặc** VMOS; ẩn mã không có cả hai. Loại tạp phí (DC/VTTH/VTHH/BHLD/PPE/GG + mã tạp phí). GG. đưa vào tab Tạp phí DC.
 - Mã kho gắn theo tên VMOS = đã có (trạng thái NAME), không tính "chưa có VMOS".
+- Ma trận (VMOS & Tạp phí): số = **file kho + phiếu nhập/xuất web sau ngày chốt file** (`syWebAgg` / `TTwebPk`+`TTcwMerge`), ô Xuất ghi "+… web". **Nạp lại file kho = file kho là chuẩn** (tên & số), web chỉ cộng phần sau ngày chốt mới. Tên trong Ma trận vẫn theo file kho / Data tạp phí.
 - Ma trận tab **Tạp phí (theo mã chung)** có nút **Xuất Excel**: xuất đúng danh sách đang lọc (loại / tìm / chỉ mã chung gộp), dòng TỔNG mã chung + từng mã gộp, Tổng & P01/P02/P03/P07 Nhập–Xuất–Tồn.
 - **Nhập kho tạp phí:** Phiếu nhập kho & Kiểm tra phiếu nhập hiện "SKU · tên theo NCC · NCC" dưới tên chung (`TTskuTag`); bản ghi nhập (`moves` t:"in") lưu thêm `sku/skun/skuz`. Tên, mã, key của bản ghi nhập giữ nguyên (tồn/theo dõi không đổi).
 
